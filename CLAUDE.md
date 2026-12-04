@@ -4,6 +4,7 @@
 사용법·장면/카드 문법은 README.md 참고. 코드: make_video.py(파이프라인), templates.py(디자인), render.js(HTML→PNG).
 
 ## 작업 순서 (원고 받았을 때)
+0. 먼저 `./setup.sh` 실행 (한글 폰트·라이브러리 설치. 새 세션은 매번 빈 컴퓨터).
 1. `projects/<날짜_주제>/scenes.yaml` 작성. 원고 문장은 바꾸지 말고 narration 에 그대로 나눠 넣는다.
 2. 장면 비율: A형 footage(자료화면+왼쪽 라벨) 약 40% : B형 info(인포그래픽) 약 60%, 번갈아 배치.
    - footage: 장면마다 `search:`(영어 키워드) 지정 → Pexels 로 자료 받음. labels 는 2줄 이내 핵심어, 강조는 `**형광펜**`.
