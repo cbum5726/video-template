@@ -1,0 +1,72 @@
+title: 샘플 - 미국 금리와 밤 시장
+# bgm: bgm.mp3
+
+scenes:
+  # ── A형: 자료화면 + 왼쪽 라벨 ───────────────────────────
+  - type: footage
+    media: wallstreet.jpg        # media/ 폴더의 사진 또는 영상(mp4)
+    search: wall street sign     # 자료가 없을 때 찾을 키워드
+    labels: ["美 국채금리", "**6%**를 향해 폭등"]
+    narration: >
+      여러분. 미국 금리가 6%를 향해 치솟고 있습니다.
+      시장은 지금 긴장하고 있습니다.
+
+  # ── B형: 인포그래픽 ────────────────────────────────────
+  - type: info
+    kicker: 텅 빈 밤 시장
+    title: 사는 사람은 없는데 [공매도]는 쉬워졌다
+    rows:
+      - - type: dark
+          icon: "🌙"
+          caption: 미국 시간 밤 9시~새벽 4시
+        - type: donut
+          value: 1
+          center: "1%↓"
+          label: 밤 거래 비중
+          lines: ["전체의 1%도 안 돼", "그 절반은 딱 10개 종목"]
+      - - type: compare
+          before: {label: 낮 거래, value: "99%"}
+          after: {label: 밤 거래, value: "1%"}
+    narration: >
+      미국 시간으로 밤 9시부터 새벽 4시는 대부분이 자고 있는 시간이거든요.
+      실제로 이 시간대 거래는 전체의 1%도 되지 않습니다.
+      그런데 공매도는 오히려 쉬워졌습니다.
+
+  - type: info
+    kicker: 왜 하필 지금
+    title: 9위 → [13위] → 삭제
+    rows:
+      - - type: quote
+          text: 순위 비교는 의미 없고, 떨어졌다고 오해하면\n[시장이 더 불안해질 수 있다]
+          source: 한국은행 입장
+      - - type: line
+          title: 외환보유액 세계 순위
+          values: [9, 10, 12, 12.5, 13, 10.5]
+          labels: [작년 말, "", 2월, "", 5월, ""]
+          yticks: [9, 11, 13]
+          unit: 위
+          invert: true
+          highlight: 4
+          callout: {title: 환율 막느라, text: 비상금 헐어 씀}
+    narration: >
+      한국은행은 순위 비교는 의미가 없다고 말합니다.
+      하지만 순위는 작년 말 9위에서 5월 13위까지 떨어졌습니다.
+      환율을 막느라 그걸 막느라 비상금을 헐어 쓴 겁니다.
+
+  - type: info
+    kicker: 숫자로 보면
+    title: 외환보유액 [4년 만에 최저]
+    rows:
+      - - type: bar
+          title: 외환보유액 (억 달러)
+          values: [4631, 4401, 4201, 4110]
+          labels: [2021, 2022, 2023, 2024]
+      - - type: big
+          value: "-521억$"
+          label: 3년간 감소폭
+        - type: list
+          items: [환율 방어 개입, "수출 둔화"]
+    narration: >
+      숫자로 보면 더 분명합니다.
+      외환보유액은 3년 만에 521억 달러가 줄었습니다.
+      환율 방어와 수출 둔화가 겹친 결과입니다.

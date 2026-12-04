@@ -1,0 +1,5 @@
+projects/*/work/
+projects/*/output.mp4
+projects/*/media/
+__pycache__/
+*.mp4
