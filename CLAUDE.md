@@ -25,3 +25,7 @@
 - 스타일 기준: 사용자가 준 화면 3장 (자료화면+흰 라벨 / 베이지 인포그래픽 2종). 하단 자막 = 반투명 어두운 박스+흰 글씨, 16자 내외.
 - 폰트: 원본은 Pretendard 계열 추정. 현재 Noto Sans CJK KR 사용 (Pretendard 파일 받으면 교체).
 - 비용: Pexels 무료, 타입캐스트는 원고 1자=1크레딧.
+- 자료화면: Pexels 대신 픽사베이(pixabay.com/cdn.pixabay.com) 사용. 썸네일 격자로 보고 맞지 않으면 pixabay_id 로 지정.
+- 숫자 있는 부분 = B형 info(사진1 스타일), 숫자 없는 부분 = 자료화면+가운데 헤드라인 카드(사진2 스타일, `headline:`).
+- 목소리: 타입캐스트 '성배'(Sungbae) voice_id tc_5d01a52bbb04140008a23f37. 무료 계정은 클라우드 IP 에서 UNUSUAL_ACTIVITY_DETECTED(403)로 막힘.
+- 원고 오타는 자막은 그대로, 음성만 pronounce 로 교정 (한떼→한때, 하아마트→하이마트, 연갈→연간).

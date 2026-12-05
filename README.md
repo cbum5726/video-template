@@ -16,6 +16,14 @@
   labels: ["美 국채금리", "**6%**를 향해 폭등"]
   narration: 여러분. 미국 금리가 6%를 향해 치솟고 있습니다.
 ```
+### A형-2 헤드라인 (자료화면 + 가운데 흰 헤드라인 카드, 부제는 두 번째 문장에 등장)
+```yaml
+- type: footage
+  search: convenience store      # 픽사베이 자동 검색 (PIXABAY_API_KEY)
+  pixabay_id: 31960              # (선택) 픽사베이 영상 번호 직접 지정
+  headline: {tag: 롯데슈퍼, title: "동네에서 사라지는 [롯데슈퍼]", sub: 부제}
+  narration: ...
+```
 ### B형 info (베이지 배경 + 제목 + 흰 패널 속 카드)
 ```yaml
 - type: info
@@ -41,6 +49,11 @@
 | list | 번호 목록 |
 | timeline | 연표 |
 | callout / text | 강조 박스 / 일반 텍스트 카드 |
+| stat | 달력형 숫자 카드 (head 빨간 머리, value, foot) |
+| entity | 아이콘 + 이름 + 파란/빨간 인용(red) + → 설명(arrow) |
+| pict | 아이콘 개수 그림 (total 중 gone 개 회색 ✕) — `off` 는 YAML 예약어라 쓰지 말 것 |
+
+API 키는 저장소 루트 `.env` (git 제외)에 `export TYPECAST_API_KEY=...`, `export PIXABAY_API_KEY=...`
 
 ## 텍스트 마크업
 `[단어]` 빨강 · `**단어**` 노란 형광펜 · `\n` 줄바꿈

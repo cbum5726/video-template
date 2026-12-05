@@ -6,7 +6,7 @@ video:
 
 # ===== 음성(TTS) =====
 tts:
-  provider: typecast    # typecast | silent(테스트용 무음)
+  provider: silent      # typecast | silent(테스트용 무음)
   typecast:
     api_key_env: TYPECAST_API_KEY
     voice_id: tc_5d01a52bbb04140008a23f37   # 성배 (Sungbae)

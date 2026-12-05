@@ -1,0 +1,108 @@
+title: 롯데 유통 위기 - 동네 슈퍼가 사라진다
+
+# 음성만 바꿔 읽기 (자막은 원고 그대로)
+pronounce:
+  "gs나 cu는": "지에스나 씨유는"
+  "TPG": "티피지"
+  "한떼": "한때"
+  "하아마트": "하이마트"
+  "연갈": "연간"
+
+scenes:
+  - type: footage
+    search: convenience store
+    pixabay_id: 31960          # 픽사베이 영상 번호 직접 지정
+    headline: {tag: 롯데슈퍼, title: "동네에서 사라지는 [롯데슈퍼]", sub: "GS·CU는 가도 롯데슈퍼는 안 간다"}
+    narration: >
+      여러분, 최근에 동네에서 롯데슈퍼 가보신적 있으신가요?
+      아마 gs나 cu는 가도 롯데슈퍼는 거의 가지 않으셨을 겁니다.
+      사실 당연한겁니다.
+
+  - type: info
+    kicker: 줄어드는 매장
+    title: 롯데슈퍼 [3곳 중 1곳] 사라졌다
+    rows:
+      - - {type: compare, w: 1.2, before: {label: 한때, value: "500곳"}, after: {label: 지금, value: "300곳대"}}
+        - {type: pict, total: 3, gone: 1, icon: "🏪", label: 6년 전과 비교하면, caption: "3곳 중 1곳 이상 사라짐"}
+    narration: >
+      한떼 500 지점에 달하던 롯데슈퍼 매장이 300곳대로 줄었거든요.
+      6년 전과 비교하면 3곳 중 1곳 이상이 사라진 셈입니다.
+
+  - type: info
+    kicker: 롯데슈퍼만이 아니다
+    title: 하이마트 매장 [10곳 중 3곳] 정리
+    rows:
+      - - {type: entity, icon: "📺", name: 롯데하이마트, quote: "혼수·이사 필수 코스", arrow: "최근 [4년] 사이"}
+        - {type: pict, w: 1.4, total: 10, gone: 3, icon: "🏬", label: 매장 10곳 중, caption: "3곳 정리"}
+    reveal: [0, 1]
+    narration: >
+      근데 이게 롯데슈퍼만이 아닙니다.
+      결혼을 앞둔 신혼부부나 이사를 준비할 때 꼭 가던 하아마트는
+      최근 4년 사이 매장 10곳 중 3곳을 정리했습니다.
+
+  - type: info
+    kicker: 편의점도 적자
+    title: "[3,100억] 들여 샀지만 여전히 적자"
+    rows:
+      - - {type: stat, head: 2022년, value: "3,100억", foot: 미니스톱 인수}
+        - {type: entity, w: 1.6, icon: "🏪", name: 세븐일레븐, quote: "편의점 점유율 확대", arrow: "그런데 [적자]에서 못 벗어나"}
+      - - {type: list, items: ["높아진 임대료", "높아진 인건비", "과잉 경쟁"]}
+    narration: >
+      세븐일레븐은 2022년 미니스톱을 3100억원에 인수하면서 편의점 점유율을 확대했지만,
+      높아진 임대료와 인건비, 과잉경쟁으로 적자에서 벗어나질 못하고 있죠.
+
+  - type: info
+    kicker: 백화점까지
+    title: 롯데백화점 센텀시티점 [매각]
+    rows:
+      - - {type: stat, head: 2026년, value: "10.29", foot: 매각 발표}
+        - {type: entity, w: 1.8, icon: "🏬", name: 롯데백화점 센텀시티점, quote: 부산 해운대, arrow: "[매각] 발표", red: false}
+    reveal: [1, 1]
+    narration: >
+      여기서 끝이 아닙니다.
+      2026년 10월 29일, 롯데는 부산 해운대의 롯데백화점 센텀시티점 매각을 발표했습니다.
+      부산만 그럴까요?
+
+  - type: info
+    kicker: 문 닫은 점포
+    title: 매출 [1,500억]도 버티지 못했다
+    rows:
+      - - type: bar
+          title: 폐점한 롯데백화점 연간 매출 (억 원)
+          values: [740, 1500]
+          labels: [경남 마산점, 분당점]
+          highlight: 1
+          callout: {title: 두 곳 모두, text: 폐점}
+      - - {type: entity, icon: "🏢", name: "분당점 건물을 산 곳은?", quote: "오랜 경쟁자 신세계", red: true}
+    narration: >
+      경남 마산점은 당시 연갈 매출이 약 740억으로 가장 매출이 낮은 점포를 기록하며 폐점했습니다.
+      분당점은 약 1500억의 매출을 기록했지만 결국 폐점했고, 이 건물을 사들인 곳은 다른 기업도 아닌 오랜 경쟁자 신세계였습니다.
+
+  - type: info
+    kicker: 바로 다음 날
+    title: 롯데렌탈 지분 [61.2%] 넘겼다
+    rows:
+      - - {type: donut, w: 1.3, value: 61.2, center: "61.2%", label: 롯데렌탈 지분, lines: ["국내 렌터카 대표 기업", "미국 TPG에 매각"]}
+        - {type: stat, head: 10월 30일 거래 금액, value: "1조 3,105억"}
+    narration: >
+      바로 다음 날인 10월 30일에는
+      국내 렌터카 시장의 대표 기업인 롯데렌탈 지분 61.2%를
+      미국 투자회사 TPG에 넘겼습니다.
+      거래 금액만 1조 3,105억 원입니다.
+
+  - type: footage
+    search: supermarket aisle
+    pixabay_id: 21117
+    headline: {tag: 유통 구조의 변화, title: "롯데만의 [경영 실패]가 아니다", sub: 장보기의 중심이던 동네 슈퍼마켓}
+    narration: >
+      물론 이게 롯데의 경영실패만의 문제는 아닙니다.
+      과거에는 집 근처 슈퍼마켓이 장보기의 중심이었습니다.
+
+  - type: footage
+    search: grocery shopping
+    pixabay_id: 159164
+    headline: {tag: 과거의 장보기, title: "가까운 슈퍼에서 장 보던 시절", sub: "하지만 지금은 [다르다]"}
+    narration: >
+      대형마트까지 자동차를 타고 이동하기 번거로웠기 때문에
+      가까운 슈퍼에서 필요한 물건을 구매하는 사람이 많았죠.
+      하지만 지금은 다릅니다.

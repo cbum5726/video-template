@@ -5,13 +5,19 @@
   - 자료 파일(사진/영상)은 scenes.yaml 과 같은 폴더의 media/ 에 둔다.
   - 결과물: 같은 폴더의 output.mp4
 """
-import argparse, json, os, re, shutil, subprocess, sys, urllib.request
+import argparse, json, os, re, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 import yaml
 import templates as tpl
 
 ROOT = Path(__file__).resolve().parent
+
+# .env (git 제외) 에서 API 키 읽기:  export NAME=value
+if (ROOT / ".env").exists():
+    for ln in (ROOT / ".env").read_text().splitlines():
+        m = re.match(r"\s*(?:export\s+)?(\w+)=(.*)", ln)
+        if m: os.environ.setdefault(m[1], m[2].strip().strip('"\''))
 
 
 def run(cmd):
@@ -66,8 +72,11 @@ def tts(text, out, cfg):
         req = urllib.request.Request("https://api.typecast.ai/v1/text-to-speech", method="POST",
                                      data=json.dumps(body).encode(),
                                      headers={"X-API-KEY": key, "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            raw = out.with_suffix(".raw.wav"); raw.write_bytes(r.read())
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                raw = out.with_suffix(".raw.wav"); raw.write_bytes(r.read())
+        except urllib.error.HTTPError as e:
+            sys.exit(f"타입캐스트 오류 {e.code}: {e.read().decode(errors='ignore')[:300]}")
         run(["ffmpeg", "-y", "-i", raw, "-ar", "44100", "-ac", "2", out])
     elif p == "silent":
         sec = max(1.0, len(text) * cfg["tts"]["silent"]["sec_per_char"])
@@ -113,6 +122,9 @@ def render_html(jobs, work):
 def reveal_times(n, starts, dur, sc, first_at):
     """카드 k가 나타나는 시각. at: 문장번호(0부터) 지정 가능, 없으면 문장 시작에 순서대로."""
     rv = sc.get("reveal") or []
+    if not rv and n > len(starts):      # 문장보다 카드가 많으면 장면 앞 70%에 고르게
+        span = max(dur * 0.7 - first_at, 0.5)
+        return [min(first_at + span * k / max(n - 1, 1), dur - 0.5) for k in range(n)]
     times, prev = [], 0.0
     for k in range(n):
         at = rv[k] if k < len(rv) and rv[k] is not None else k
@@ -153,19 +165,54 @@ def scene_info(sc, i, audio, dur, starts, cfg, work):
     return out
 
 
+USED_PX = set()
+
+
+def pixabay(query, media_dir, pick=0, vid=None):
+    """픽사베이에서 무료(상업 이용 가능·출처 표기 불필요) 영상 1개 다운로드."""
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key:
+        return None
+    url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
+        {"key": key, "id": vid} if vid else
+        {"key": key, "q": query, "per_page": 30, "safesearch": "true", "order": "popular"})
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        hits = json.load(urllib.request.urlopen(req, timeout=60)).get("hits", [])
+    except Exception as e:
+        print(f"  ! 픽사베이 검색 실패: {e}"); return None
+    hits = [h for h in hits if h["id"] not in USED_PX and h["duration"] >= 6] or hits
+    if not hits:
+        print(f"  ! 픽사베이 결과 없음: {query}"); return None
+    h = hits[min(pick, len(hits) - 1)]; USED_PX.add(h["id"])
+    v = h["videos"]
+    f = next((v[k] for k in ("large", "medium") if v.get(k, {}).get("url") and v[k]["width"] >= 1280), v["medium"])
+    media_dir.mkdir(exist_ok=True)
+    out = media_dir / f"pixabay_{h['id']}.mp4"
+    if not out.exists():
+        print(f"  ↓ 픽사베이 {h['id']} ({f['width']}x{f['height']}): {query}")
+        req = urllib.request.Request(f["url"], headers={"User-Agent": "Mozilla/5.0"})
+        out.write_bytes(urllib.request.urlopen(req, timeout=300).read())
+    return out
+
+
 def scene_footage(sc, i, audio, dur, starts, cfg, work, media_dir):
     W, H = 1920, 1080
     src = media_dir / sc["media"] if sc.get("media") else None
+    if not (src and src.exists()) and sc.get("search"):
+        src = pixabay(sc["search"], media_dir, sc.get("pick", 0), sc.get("pixabay_id"))
     if not (src and src.exists()):
         print(f"  ! 자료 없음: {sc.get('media')} -> 자리표시 화면")
         h = work / f"ph{i:03d}.html"; h.write_text(tpl.placeholder_html(sc.get("media") or sc.get("search", "")), encoding="utf-8")
         render_html([{"html": str(h), "out": str(work / f"ph{i:03d}.png")}], work)
         src = work / f"ph{i:03d}.png"
     is_video = src.suffix.lower() in (".mp4", ".mov", ".webm", ".mkv")
-    labels = sc.get("labels", [])
+    hd = sc.get("headline")
+    labels = ([1] + ([2] if hd.get("sub") else [])) if hd else sc.get("labels", [])
     jobs = []
     for k in range(1, len(labels) + 1):
-        h = work / f"l{i:03d}_{k}.html"; h.write_text(tpl.footage_labels_html(labels, k), encoding="utf-8")
+        h = work / f"l{i:03d}_{k}.html"
+        h.write_text(tpl.footage_headline_html(hd, k) if hd else tpl.footage_labels_html(labels, k), encoding="utf-8")
         jobs.append({"html": str(h), "out": str(work / f"l{i:03d}_{k}.png"), "transparent": True})
     if jobs:
         render_html(jobs, work)
@@ -181,6 +228,8 @@ def scene_footage(sc, i, audio, dur, starts, cfg, work, media_dir):
                 f"zoompan=z='{ze}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={fr}:s={W}x{H}:fps=30[bg]")
     filt, prev = [base], "bg"
     step = sc.get("label_step", 0.7)
+    if hd and len(starts) > 1:          # 부제는 두 번째 문장에 맞춰
+        step = max(starts[1] - 0.3, 0.7)
     for k in range(1, len(labels) + 1):
         ins += ["-loop", "1", "-t", f"{dur:.3f}", "-i", work / f"l{i:03d}_{k}.png"]
         st = 0.3 + (k - 1) * step

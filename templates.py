@@ -48,8 +48,7 @@ html,body {{ background:transparent; }}
 def footage_headline_html(hd, shown):
     """두 번째 스타일: 자료화면 가운데 아래 흰 헤드라인 카드. shown=1 태그+제목, 2 =+부제."""
     t = THEME
-    sub = (f'<div class="sub{"" if shown >= 2 else " hide"}"><i></i>{md(hd["sub"])}</div>'
-           if hd.get("sub") else "")
+    sub = f'<div class="sub"><i></i>{md(hd["sub"])}</div>' if hd.get("sub") and shown >= 2 else ""
     tag = f'<div class="tag">{md(hd["tag"])}</div>' if hd.get("tag") else ""
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{base_css()}
 html,body {{ background:transparent; }}
@@ -97,8 +96,8 @@ body {{ background:{t['bg']}; }}
 .panel {{ position:absolute; left:58px; right:58px; top:248px; bottom:100px; background:{t['card']};
   border-radius:26px; box-shadow:0 6px 30px rgba(60,50,30,.07); padding:40px 56px;
   overflow:hidden; }}
-.inner {{ display:flex; flex-direction:column; gap:30px; }}
-.row {{ display:flex; gap:56px; align-items:stretch; }}
+.inner {{ display:flex; flex-direction:column; gap:30px; height:100%; }}
+.row {{ display:flex; gap:56px; align-items:stretch; flex:1 1 auto; }}
 .cell {{ display:flex; min-width:0; }}
 .cell > * {{ flex:1; }}
 </style></head><body>
@@ -178,12 +177,12 @@ COMP_CSS = f"""
 .stat {{ display:flex; flex-direction:column; align-items:center; justify-content:center; }}
 .stat .cal {{ width:100%; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 4px 22px rgba(30,30,50,.12); }}
 .stat .hd {{ background:{T['red']}; color:#fff; font-size:36px; font-weight:700; text-align:center; padding:16px 10px; }}
-.stat .v {{ font-size:96px; font-weight:800; color:{T['navy']}; text-align:center; padding:34px 20px; white-space:nowrap; }}
+.stat .v {{ font-size:110px; font-weight:800; color:{T['navy']}; text-align:center; padding:34px 20px; white-space:nowrap; }}
 .stat .ft {{ font-size:36px; font-weight:700; color:{T['red']}; text-align:center; margin-top:24px; }}
 /* 아이콘 + 주체 카드 */
 .ent {{ background:#E9EDF6; border-radius:18px; box-shadow:0 4px 18px rgba(30,30,50,.08); padding:34px 44px;
   display:flex; align-items:center; gap:44px; }}
-.ent .ic {{ font-size:120px; line-height:1; flex:none; }}
+.ent .ic {{ font-size:150px; line-height:1; flex:none; }}
 .ent .nm {{ font-size:40px; font-weight:800; }}
 .ent .q {{ font-size:40px; font-weight:700; color:#2F55B8; margin-top:14px; }}
 .ent .q.red {{ color:{T['red']}; }}
@@ -191,8 +190,8 @@ COMP_CSS = f"""
 /* 그림 아이콘 개수 */
 .pict {{ display:flex; flex-direction:column; align-items:center; justify-content:center; }}
 .pict .h {{ margin-bottom:22px; }}
-.pict .icons {{ display:flex; flex-wrap:wrap; justify-content:center; gap:16px 22px; max-width:900px; }}
-.pict .ico {{ font-size:96px; line-height:1; position:relative; }}
+.pict .icons {{ display:flex; flex-wrap:wrap; justify-content:center; gap:20px 26px; max-width:1000px; }}
+.pict .ico {{ font-size:130px; line-height:1; position:relative; }}
 .pict .ico.off span {{ filter:grayscale(1); opacity:.25; }}
 .pict .ico.off:after {{ content:'✕'; position:absolute; inset:0; display:flex; align-items:center;
   justify-content:center; color:{T['red']}; font-size:90px; font-weight:800; }}
@@ -214,7 +213,7 @@ def c_entity(it):
 
 
 def c_pict(it):
-    n, off = int(it["total"]), int(it.get("off", 0))
+    n, off = int(it["total"]), int(it.get("gone", 0))
     ic = _h.escape(it.get("icon", "🏪"))
     icons = "".join(f'<div class="ico{" off" if i >= n - off else ""}"><span>{ic}</span></div>' for i in range(n))
     return (f'<div class="card pict"><div class="h">{md(it.get("label",""))}</div><div class="icons">{icons}</div>'
