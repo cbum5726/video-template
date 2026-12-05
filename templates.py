@@ -45,6 +45,27 @@ html,body {{ background:transparent; }}
 </style></head><body><div class="wrap">{boxes}</div></body></html>"""
 
 
+def footage_headline_html(hd, shown):
+    """두 번째 스타일: 자료화면 가운데 아래 흰 헤드라인 카드. shown=1 태그+제목, 2 =+부제."""
+    t = THEME
+    sub = (f'<div class="sub{"" if shown >= 2 else " hide"}"><i></i>{md(hd["sub"])}</div>'
+           if hd.get("sub") else "")
+    tag = f'<div class="tag">{md(hd["tag"])}</div>' if hd.get("tag") else ""
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{base_css()}
+html,body {{ background:transparent; }}
+.wrap {{ position:absolute; left:50%; transform:translateX(-50%); top:600px; width:980px; }}
+.tag {{ display:inline-block; background:{t['red']}; color:#fff; font-size:30px; font-weight:700;
+  padding:8px 22px 10px; }}
+.box {{ background:rgba(255,255,255,.97); box-shadow:0 8px 30px rgba(0,0,0,.25); padding:28px 56px 30px; }}
+.ttl {{ font-size:56px; font-weight:800; color:#1d1d1f; text-align:center; line-height:1.3; white-space:nowrap; }}
+.sub {{ border-top:2px solid #E3E3E3; margin-top:22px; padding-top:22px; font-size:36px; font-weight:500;
+  color:#444; text-align:center; position:relative; }}
+.sub i {{ position:absolute; left:0; top:38px; width:12px; height:12px; background:{t['red']}; }}
+</style></head><body><div class="wrap">{tag}<div class="box"><div class="ttl">{md(hd["title"])}</div>{sub}</div></div>
+<script>(()=>{{const e=document.querySelector('.ttl'),w=e.parentElement.clientWidth-112;
+if(e.scrollWidth>w)e.style.fontSize=(56*w/e.scrollWidth)+'px';}})();</script></body></html>"""
+
+
 def placeholder_html(text):
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{base_css()}
 body {{ background:linear-gradient(135deg,#3a4256,#1c2130); display:flex; align-items:center;
@@ -153,7 +174,51 @@ COMP_CSS = f"""
 .tl .ev.on .dot {{ background:{T['red']}; box-shadow:0 0 0 10px rgba(194,65,43,.18); }}
 .tl .d {{ font-size:32px; font-weight:700; color:{T['sub']}; }}
 .tl .e {{ font-size:36px; font-weight:700; margin-top:6px; }}
+/* 달력형 숫자 카드 */
+.stat {{ display:flex; flex-direction:column; align-items:center; justify-content:center; }}
+.stat .cal {{ width:100%; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 4px 22px rgba(30,30,50,.12); }}
+.stat .hd {{ background:{T['red']}; color:#fff; font-size:36px; font-weight:700; text-align:center; padding:16px 10px; }}
+.stat .v {{ font-size:96px; font-weight:800; color:{T['navy']}; text-align:center; padding:34px 20px; white-space:nowrap; }}
+.stat .ft {{ font-size:36px; font-weight:700; color:{T['red']}; text-align:center; margin-top:24px; }}
+/* 아이콘 + 주체 카드 */
+.ent {{ background:#E9EDF6; border-radius:18px; box-shadow:0 4px 18px rgba(30,30,50,.08); padding:34px 44px;
+  display:flex; align-items:center; gap:44px; }}
+.ent .ic {{ font-size:120px; line-height:1; flex:none; }}
+.ent .nm {{ font-size:40px; font-weight:800; }}
+.ent .q {{ font-size:40px; font-weight:700; color:#2F55B8; margin-top:14px; }}
+.ent .q.red {{ color:{T['red']}; }}
+.ent .ar {{ font-size:36px; font-weight:700; color:#444; margin-top:10px; }}
+/* 그림 아이콘 개수 */
+.pict {{ display:flex; flex-direction:column; align-items:center; justify-content:center; }}
+.pict .h {{ margin-bottom:22px; }}
+.pict .icons {{ display:flex; flex-wrap:wrap; justify-content:center; gap:16px 22px; max-width:900px; }}
+.pict .ico {{ font-size:96px; line-height:1; position:relative; }}
+.pict .ico.off span {{ filter:grayscale(1); opacity:.25; }}
+.pict .ico.off:after {{ content:'✕'; position:absolute; inset:0; display:flex; align-items:center;
+  justify-content:center; color:{T['red']}; font-size:90px; font-weight:800; }}
+.pict .cap {{ font-size:42px; font-weight:800; color:{T['red']}; margin-top:26px; }}
 """
+
+
+def c_stat(it):
+    return (f'<div class="stat"><div class="cal"><div class="hd">{md(it.get("head",""))}</div>'
+            f'<div class="v">{md(it["value"])}</div></div>'
+            + (f'<div class="ft">{md(it["foot"])}</div>' if it.get("foot") else "") + "</div>")
+
+
+def c_entity(it):
+    q = (f'<div class="q{" red" if it.get("red") else ""}">{md(it["quote"])}</div>' if it.get("quote") else "")
+    ar = f'<div class="ar">→ {md(it["arrow"])}</div>' if it.get("arrow") else ""
+    return (f'<div class="ent"><div class="ic">{_h.escape(it.get("icon","🏢"))}</div>'
+            f'<div><div class="nm">{md(it.get("name",""))}</div>{q}{ar}</div></div>')
+
+
+def c_pict(it):
+    n, off = int(it["total"]), int(it.get("off", 0))
+    ic = _h.escape(it.get("icon", "🏪"))
+    icons = "".join(f'<div class="ico{" off" if i >= n - off else ""}"><span>{ic}</span></div>' for i in range(n))
+    return (f'<div class="card pict"><div class="h">{md(it.get("label",""))}</div><div class="icons">{icons}</div>'
+            + (f'<div class="cap">{md(it["caption"])}</div>' if it.get("caption") else "") + "</div>")
 
 
 def c_dark(it):
@@ -276,4 +341,5 @@ def c_text(it):
 
 COMPONENTS = {"dark": c_dark, "donut": c_donut, "quote": c_quote, "line": c_line, "bar": c_bar,
               "callout": c_callout, "big": c_big, "compare": c_compare, "list": c_list,
-              "timeline": c_timeline, "text": c_text}
+              "timeline": c_timeline, "text": c_text,
+              "stat": c_stat, "entity": c_entity, "pict": c_pict}
